@@ -8,6 +8,8 @@ var rob = function (nums) {
     if (n === 1) return nums[0];
 
     const helper = (start, end) => {
+        if (start === end) return nums[start];
+
         const dp = new Array(n).fill(0);
         dp[start] = nums[start];
         dp[start + 1] = Math.max(nums[start], nums[start + 1])
