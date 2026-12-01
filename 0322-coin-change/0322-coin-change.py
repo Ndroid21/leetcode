@@ -1,26 +1,13 @@
 class Solution:
     def coinChange(self, coins: list[int], amount: int) -> int:
-        n = len(coins)
-        dp = [None for _ in range(amount + 1)]
+        dp = [inf for _ in range(amount + 2)]
+        dp[0] = 0
 
-        def dfs(amt):
-            if amt == 0:
-                return 0
-            if amt < 0:
-                return -1
+        for rem in range(1, amount + 1):
+            for i in range(len(coins)):
+                rem_amt = rem - coins[i]
 
-            if dp[amt] != None:
-                return dp[amt]
+                if rem_amt >= 0:
+                    dp[rem] = min(dp[rem], dp[rem_amt] + 1)
 
-            count = inf
-            for i in range(n):
-                curr_count = dfs(amt - coins[i])
-
-                if curr_count != -1:
-                    count = min(count, curr_count + 1)
-
-            count = -1 if count == inf else count
-            dp[amt] = count
-            return count
-
-        return dfs(amount)
+        return dp[amount] if dp[amount] != inf else -1
