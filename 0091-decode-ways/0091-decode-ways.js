@@ -4,22 +4,22 @@
  */
 var numDecodings = function (s) {
     const dp = {};
+
     const dfs = (rems) => {
-        if (rems === '') return 1;
+        if (rems === "") return 1;
 
         if (rems in dp) return dp[rems];
 
-        const n = rems.length;
+        let n = rems.length;
+        let onedigit = rems.substring(n - 1);
+        let twodigit = rems.substring(n - 2);
 
         let ans = 0;
-        let oneLength = rems.substring(n - 1);
-        let twoLength = rems.substring(n - 2);
-
-        if (oneLength > 0) {
+        if (onedigit > 0) {
             ans += dfs(rems.substring(0, n - 1));
         }
 
-        if (twoLength >= 10 && twoLength <= 26) {
+        if (twodigit >= 10 && twodigit <= 26) {
             ans += dfs(rems.substring(0, n - 2));
         }
 
