@@ -3,18 +3,17 @@
  * @return {number}
  */
 var maxProduct = function (nums) {
-    let n = nums.length;
-    let ltrProd = rtlProd = 1;
-    let mx = -Infinity;
+    let maxProd = nums[0];
+    let minProd = nums[0];
+    let totalMax = nums[0];
 
-    for (let i = 0; i < n; i++) {
-        ltrProd = ltrProd * nums[i];
-        rtlProd = rtlProd * nums[n - i - 1];
-        mx = Math.max(mx, ltrProd, rtlProd);
+    for (let i = 1; i < nums.length; i++) {
+        let maxProdMulNum = maxProd * nums[i];
+        maxProd = Math.max(nums[i], maxProdMulNum, minProd * nums[i]);
+        minProd = Math.min(nums[i], maxProdMulNum, minProd * nums[i]);
 
-        if (ltrProd === 0) ltrProd = 1;
-        if (rtlProd === 0) rtlProd = 1;
+        totalMax = Math.max(totalMax, maxProd);
     }
 
-    return mx;
+    return totalMax;
 };
