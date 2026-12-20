@@ -1,18 +1,14 @@
 class Solution:
     def maxProduct(self, nums: list[int]) -> int:
-        n = len(nums)
-        ltr_prod = 1
-        rtl_prod = 1
-        mx = float("-inf")
+        maxProd = nums[0]
+        minProd = nums[0]
+        totalProd = nums[0]
 
-        for i in range(n):
-            ltr_prod = ltr_prod * nums[i]
-            rtl_prod = rtl_prod * nums[n - i - 1]
-            mx = max(mx, ltr_prod, rtl_prod)
+        for i in range(1, len(nums)):
+            maxProdMulNum = maxProd * nums[i]
+            maxProd = max(nums[i], maxProdMulNum, minProd * nums[i])
+            minProd = min(nums[i], maxProdMulNum, minProd * nums[i])
 
-            if ltr_prod == 0:
-                ltr_prod = 1
-            if rtl_prod == 0:
-                rtl_prod = 1
+            totalProd = max(totalProd, maxProd)
 
-        return mx
+        return totalProd
